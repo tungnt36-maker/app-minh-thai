@@ -13,7 +13,8 @@ App học Toán, Tiếng Việt, Tiếng Anh: lớp 3 kỳ 2, lớp 4 kỳ 1 và
 
 - Android: mở link bằng Chrome, bấm "Cài về máy".
 - iPhone, iPad: mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.
-- Máy tính: mở bằng Chrome hoặc Edge, bấm biểu tượng cài đặt trên thanh địa chỉ.
+- Windows, MacBook: mở link bằng Chrome hoặc Edge, bấm "Cài về máy".
+- MacBook dùng Safari: menu Tệp, chọn Thêm vào Dock.
 
 Mở một lần khi có mạng, các lần sau chạy được khi mất mạng.
 
