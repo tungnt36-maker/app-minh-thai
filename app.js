@@ -38,9 +38,11 @@ let AC;const snd=k=>{if(S.mute)return;try{AC??=new(window.AudioContext||window.w
 const confetti=()=>{const f=$('fx');f.innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${R(0,100)}%;background:${P(['#ffc928','#d63c1e','#1799ae','#ff8fb0','#fff'])};animation-delay:${R(0,60)/100}s;--x:${R(-90,90)}px"></i>`).join('');setTimeout(()=>f.innerHTML='',3200)};
 const coin=(n,why)=>{K().coins+=n;save();stats();$$('#fx b').forEach(x=>x.remove());const b=document.createElement('b');b.textContent=`+${n} xu${why?', '+why:''}`;$('fx').append(b);setTimeout(()=>b.remove(),1350)};
 let tts=null,ai=null,voiceOn=false;
+/* iPhone: phát được cả khi máy gạt sang im lặng */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 /* giọng thu sẵn: mỗi gói là nhiều đoạn mp3 nối nhau, GIONG ghi vị trí từng đoạn */
 const REC=typeof GIONG!='undefined'&&/^http|^blob|^claude/.test(location.protocol)?GIONG:null,PK={},AU=new Audio();AU.preload='auto';try{AU.preservesPitch=AU.webkitPreservesPitch=true}catch{}
-let auOK=0;const unlock=()=>{if(auOK||!REC)return;auOK=1;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';AU.play().catch(()=>{})};addEventListener('pointerup',unlock,true);addEventListener('click',unlock,true);
+let auOK=0;const unlock=()=>{if(auOK||!REC||!AU.paused)return;auOK=1;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';AU.play().catch(e=>{if(e.name=='NotAllowedError')auOK=0})};addEventListener('touchend',unlock,true);addEventListener('click',unlock,true);
 const pack=p=>PK[p]??=fetch(`giong/${p}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete PK[p];throw e});
 /* đọc các đoạn đã thu; trả về false nếu không phát được để dùng giọng máy */
 async function playR(L,rate,gap,me){try{const B=await Promise.all(L.map(async([p,o,n])=>new Blob([(await pack(REC.p[p])).slice(o,o+n)],{type:'audio/mpeg'})));for(const b of B){if(me!=enT)return true;const u=URL.createObjectURL(b);AU.src=u;AU.playbackRate=rate;await AU.play();await new Promise(r=>{const f=()=>{AU.onended=AU.onerror=AU.onpause=null;clearTimeout(t);r()},t=setTimeout(f,60000);AU.onended=AU.onerror=f;AU.onpause=()=>{if(me!=enT)f()}});URL.revokeObjectURL(u);if(me!=enT)return true;await wait(gap)}return true}catch{return me!=enT}}
@@ -87,8 +89,18 @@ const nameQ=q=>q.mode=='set'?`${byId[q.a].n}, bài ${q.no+1}`:({place:'Bài xế
 addEventListener('pagehide',()=>{if(view=='quiz')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&view=='quiz')pause()});
 /* quay lại đúng chỗ vừa đi ra: có bến thì mở lại bảng của bến đó */
 const back=(from,id)=>{if(id)CH=byId[id].c;go('home');if(from&&id)station(id)};
-function stats(){$('st-fire').innerHTML=IC.fire+streak();$('st-coin').innerHTML=IC.coin+K().coins;$('who').innerHTML=me();$('mute').innerHTML=S.mute?IC.mute:IC.say;$('mute').setAttribute('aria-label',S.mute?'Bật tiếng':'Tắt tiếng')}
-$('mute').onclick=()=>{S.mute=S.mute?0:1;save();stats();snd('coin')};$('who').onclick=()=>kids();
+function stats(){$('st-fire').innerHTML=IC.fire+streak();$('st-coin').innerHTML=IC.coin+K().coins;$('who').innerHTML=me();$('mute').innerHTML=S.mute?IC.mute:IC.say;$('mute').classList.toggle('off',!!S.mute);$('mute').setAttribute('aria-label',S.mute?'Âm thanh, đang tắt':'Âm thanh, đang bật')}
+$('mute').onclick=()=>soundUI(1);
+/* bấm loa: mở bảng âm thanh và phát thử ngay, tắt tiếng là nút riêng */
+function soundUI(thu){const on=!S.mute,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+ sheet(`<div class="stack"><h2>${on?'Tiếng đang bật':'Tiếng đang tắt'}</h2><p id="sdm" role="status">${on?'Bấm nút dưới để nghe thử giọng cô giáo.':'Bật lên để nghe giọng cô giáo và tiếng chuông khi làm đúng.'}</p>${on?'<button class="go wide" id="sdt">Nghe thử</button><button class="wide" id="sdo">Tắt tiếng</button>':'<button class="go wide" id="sdo">Bật tiếng</button>'}<p class="mut">Vẫn không nghe thấy? Bấm phím tăng âm lượng của máy${ios?', gạt nút im lặng cạnh máy':''}, rồi xem máy có đang nối tai nghe hay loa ngoài không.</p></div>`);
+ dlg.addEventListener('close',hush,{once:true});
+ const nghe=async()=>{const m=$('sdm'),say=x=>{if(m.isConnected)m.textContent=x};if(!REC&&!vi()&&!tts){snd('win');return say('App đang mở từ tệp tải về nên không có giọng cô giáo, chỉ có tiếng chuông. Mở app bằng đường link rồi cài lại là có đủ.')}
+  snd('coin');say('Đang phát thử…');hush();const me=enT;await wait(350);if(me!=enT)return;let ok=false;if(REC)ok=await playR([REC.vi.kh0],1,0,me);if(me!=enT)return;if(!ok&&(vi()||tts)){await docThu('Chào em, tớ là Rái!');ok=true}
+  say(ok?'Đã phát xong. Nghe rõ là được.':'Chưa tải được giọng đọc. Kiểm tra mạng rồi bấm lại.')};
+ if($('sdt'))$('sdt').onclick=nghe;$('sdo').onclick=()=>{S.mute=S.mute?0:1;save();stats();hush();soundUI(!S.mute)};if(on&&thu)nghe()}
+const docThu=x=>say(x);
+$('who').onclick=()=>kids();
 const dlg=$('dlg');function sheet(h,lock){dlg.innerHTML=(lock?'':'<div class="dtop"><i></i><button id="dx" aria-label="Đóng">×</button></div>')+h;if(!lock)$('dx').onclick=()=>dlg.close();dlg.oncancel=e=>lock&&e.preventDefault();dlg.onclick=e=>{if(e.target==dlg&&!lock)dlg.close()};if(!dlg.open)dlg.showModal();dlg.dataset.lock=lock?1:'';dlg.scrollTop=0;stag(dlg)}
 /* kéo bảng xuống để đóng */
 {let y0=null;dlg.addEventListener('touchstart',e=>{y0=!dlg.dataset.lock&&dlg.scrollTop<=0&&!e.target.closest('select,input,textarea')?e.touches[0].clientY:null},{passive:true});dlg.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;dlg.style.transform=d>8&&dlg.scrollTop<=0?`translateY(${d*.7}px)`:''},{passive:true});dlg.addEventListener('touchend',e=>{const d=y0==null?0:e.changedTouches[0].clientY-y0;dlg.style.transform='';if(d>110&&dlg.scrollTop<=0)dlg.close();y0=null},{passive:true})}
