@@ -42,6 +42,6 @@ Bảng bài trong sách và bến tương ứng nằm ở `CHUONG-TRINH.md`.
 - Không có "Nhờ Rái giảng cách khác" và không tự đồng bộ giữa các máy.
 - Điểm lưu trên từng máy. Muốn chuyển máy, vào mục Mẹ Giang, Chuyển sang máy khác.
 
-Giọng đọc tiếng Việt thu bằng Piper, giọng vais1000, dựng từ bộ dữ liệu VAIS-1000 (giấy phép CC BY 4.0, https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus), đã chỉnh ngữ điệu. Giọng tiếng Anh thu bằng Kokoro (giấy phép Apache 2.0).
+Giọng đọc do máy tạo, thu sẵn. Tiếng Việt: Supertonic 3 của Supertone Inc. (mô hình theo giấy phép OpenRAIL-M). Tiếng Anh: Kokoro 1.0, giọng Heart (giấy phép Apache 2.0).
 
 Phông chữ Baloo 2 và Be Vietnam Pro dùng theo giấy phép SIL Open Font License 1.1.
