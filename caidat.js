@@ -1,6 +1,21 @@
-/* Cài vào máy và chạy khi mất mạng */
+/* Cài vào máy, chạy khi mất mạng, tự lên bản mới */
 {
-if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const BAN='27.12.2026, 11:48';
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){
+/* tự lên bản mới: tìm bản mới khi mở, khi quay lại app và mỗi 20 phút; đang làm bài thì đợi xong mới đổi */
+const S=navigator.serviceWorker,cu=!!S.controller;let R=null,moi=false,ep=false,luc=0;
+const ranh=()=>{const h=document.getElementById('home'),d=document.getElementById('dlg'),a=document.activeElement;return ep||h&&!h.hidden&&!d.open&&!document.getElementById('caibx')&&a?.tagName!='INPUT'};
+const doi=()=>{if(!moi||!ranh())return;moi=false;try{sessionStorage.setItem('banmoi','1')}catch{}location.reload()};
+const tim=()=>{if(R&&navigator.onLine&&Date.now()-luc>15000){luc=Date.now();return R.update().catch(()=>{})}};
+S.addEventListener('controllerchange',()=>{if(cu){moi=true;doi()}});S.addEventListener('message',e=>{if(e.data=='hoi')e.ports[0]?.postMessage('tulo')});S.startMessages?.();
+S.register('sw.js',{updateViaCache:'none'}).then(x=>{R=x;tim()}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tim()});addEventListener('pageshow',tim);addEventListener('online',tim);setInterval(tim,12e5);setInterval(doi,2000);
+const bao=t=>{const b=document.createElement('div');b.id='baomoi';b.setAttribute('role','status');b.textContent=t;b.style.cssText='position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;background:#12333b;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;max-width:90vw;text-align:center';document.body.append(b);setTimeout(()=>b.remove(),4000)};
+try{if(sessionStorage.getItem('banmoi')){sessionStorage.removeItem('banmoi');bao('App đã lên bản mới')}}catch{}
+const P=document.getElementById('rep'),ve=()=>{if(document.getElementById('bancard')||!P.firstChild)return;const c=document.createElement('div');c.id='bancard';c.className='card stack';c.innerHTML='<h3>Phiên bản app</h3><p id="banm" role="status">Đang dùng bản '+BAN+'. App tự lên bản mới khi có mạng.</p><button class="wide" id="bant">Kiểm tra bản mới</button>';P.append(c);
+ document.getElementById('bant').onclick=async()=>{const m=x=>{const e=document.getElementById('banm');if(e)e.textContent=x};if(!navigator.onLine)return m('Máy đang mất mạng. Bật wifi rồi bấm lại.');if(!R)return m('Chưa kết nối được. Đóng hẳn app rồi mở lại.');m('Đang kiểm tra…');ep=true;let loi=false;await R.update().catch(()=>loi=true);if(moi)return doi();if(R.installing||R.waiting)return m('Có bản mới, đang tải. App sẽ tự mở lại.');ep=false;m(loi?'Chưa kiểm tra được, thử lại sau ít phút.':'Đang là bản mới nhất: '+BAN+'.')}};
+new MutationObserver(ve).observe(P,{childList:true});ve();
+}
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,and=/Android/.test(ua),mac=!ios&&/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua),nhung=/FBAN|FBAV|Instagram|Zalo|Line\/|TikTok|musical_ly/i.test(ua);let ev=null,box=null;
 const seen=()=>{try{return localStorage.getItem('bentoanCai')}catch{}},mark=()=>{try{localStorage.setItem('bentoanCai','1')}catch{}};
 const chia='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px" aria-label="hình ô vuông có mũi tên lên"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>';
