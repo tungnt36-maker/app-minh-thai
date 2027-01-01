@@ -1,6 +1,6 @@
 /* Cài vào máy, chạy khi mất mạng, tự lên bản mới */
 {
-const BAN='01.01.2027, 02:41';
+const BAN='01.01.2027, 18:47';
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){
 /* tự lên bản mới: tìm bản mới khi mở, khi quay lại app và mỗi 20 phút; đang làm bài thì đợi xong mới đổi */
 const S=navigator.serviceWorker,cu=!!S.controller;let R=null,moi=false,ep=false,luc=0;
