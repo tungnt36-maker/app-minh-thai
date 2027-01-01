@@ -75,8 +75,8 @@ H('1V3','c hay k, g hay gh, ng hay ngh','Luật chính tả đầu tiên',bank(`
 Điền ng hay ngh: ...ày mai|ng|ngh|Trước a viết ng.
 Điền ng hay ngh: suy ...ĩ|ngh|ng|Trước i viết ngh.
 Điền ng hay ngh: ...ủ trưa|ng|ngh|Trước u viết ng.`.replace(/\|([^|\n]+)$/gm,'|||$1'),'chinhta'),[['Trước i, e, ê thì viết k, gh, ngh.',lv('kim','ghế','nghé')],['Trước các chữ còn lại thì viết c, g, ng.',lv('cá','gà','ngô')],['Mẹo nhớ: i, e, ê thích bạn có chữ h hoặc chữ k đi cùng.',lv('kẹo','ghi','nghỉ')]]),
-H('1V4','Vần có hai âm','ai, ao, an, am, at, ông...',van(/^.{2}$|^ông$|^ong$|^anh$|^ach$|^ưng$|^ăng$|^êch$/),[['Tiếng táo gồm t, vần ao và dấu sắc.','<div class="emo">🍎</div>'+eq('t + '+mark('ao')+' + sắc = táo')],['Đánh vần: tờ, ao, tao, sắc, táo.',lv('tờ','ao','tao','sắc','táo')]]),
-H('1V5','Vần khó','iên, uôi, ươm, uyên, oa, oai...',van(/^(eo|ua|ưa|oa|oai|uôi|ươm|uyên|iên|uông|ương|ưu|âu|ây|êch|oi|ui)$/),[['Vần uôi có âm đôi uô và i.','<div class="emo">🍌</div>'+eq('ch + '+mark('uôi')+' + sắc = chuối')],['Vần uyên có bốn chữ, đọc chậm nhé.','<div class="emo">⛵</div>'+eq('th + '+mark('uyên')+' + huyền = thuyền')]]),
+H('1V4','Vần có hai âm','ai, ao, an, am, at, ông...',van(/^.{2}$|^ông$|^ong$|^anh$|^ach$|^ưng$|^ăng$|^êch$/),[['Tiếng táo gồm t, vần ao và dấu sắc.','<div class="emo">🍎</div>'+eq('t + '+mark('ao')+' + dấu sắc','= táo')],['Đánh vần: tờ, ao, tao, sắc, táo.',lv('tờ','ao','tao','sắc','táo')]]),
+H('1V5','Vần khó','iên, uôi, ươm, uyên, oa, oai...',van(/^(eo|ua|ưa|oa|oai|uôi|ươm|uyên|iên|uông|ương|ưu|âu|ây|êch|oi|ui)$/),[['Vần uôi có âm đôi uô và i.','<div class="emo">🍌</div>'+eq('ch + '+mark('uôi')+' + dấu sắc','= chuối')],['Vần uyên có bốn chữ, đọc chậm nhé.','<div class="emo">⛵</div>'+eq('th + '+mark('uyên')+' + dấu huyền','= thuyền')]]),
 H('1V6','Nhìn hình, chọn từ','Đọc trơn tiếng và từ',hinh,[['Nhìn hình, đọc từng từ rồi chọn.','<div class="emo">🐘</div>'+lv('voi','vịt','gấu')],['Đọc chậm cũng được, miễn là đúng.',lv('v','oi','voi')]]),
 H('1V7','Xếp tiếng thành câu','Câu ngắn 3 đến 7 tiếng',xep(`Bé đi học.
 Mẹ nấu cơm.
