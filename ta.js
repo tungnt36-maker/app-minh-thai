@@ -1,6 +1,7 @@
 /* Tiếng Anh kỳ 2, theo Unit 11 đến 20 sách Global Success lớp 3 và 4
    w: từ=nghĩa=hình; s: hỏi|đáp|nghĩa câu hỏi; f: câu có ___|đúng|sai|sai|sai|giải thích */
 const U=(g,i,n,vi,w,s,f)=>({g,i,n,vi,w:w.split(';').map(x=>x.trim().split('=')),s:rows(s),f:rows(f)});
+const unOf=key=>{const g=+String(key)[0],k1=String(key)[1]=='1',h=g<3?8:g>5?6:10;return UN.filter(u=>u.g==g&&(u.i<=h)==k1)};
 const UN=[
 U(3,11,'My family','Gia đình của em','father=bố=👨;mother=mẹ=👩;brother=anh, em trai=👦;sister=chị, em gái=👧;grandfather=ông=👴;grandmother=bà=👵;family=gia đình=👪;photo=bức ảnh=🖼️',`Who's this?|It's my mother.|Đây là ai?
 Who's that?|It's my brother.|Kia là ai?
@@ -160,5 +161,5 @@ SUBJ.ta={n:'Tiếng Anh',w:4,3:[],4:[]};
 UN.forEach(u=>SUBJ.ta[u.g].push({id:u.g+'E'+u.i,n:u.n,d:`Unit ${u.i}: ${u.vi}`,g:enq(u),u}));
 /* câu nhanh cho đường đua, mọi môn trả về {q, o:[...], a: đáp án} */
 const fastQ=(key,s)=>{const g=+String(key)[0];if(s=='toan'){const f=fast(g);return{q:f.q,o:f.o.map(F),a:F(f.v)}}
- if(s=='ta'){const ws=UN.filter(u=>u.g==g&&(g==3||(key=='41')==(u.i<=10))).flatMap(u=>u.w),w=P(ws),r=R(0,1),o=shuf(ws.filter(x=>x[0]!=w[0]&&x[1]!=w[1])),x=[...new Set(o.map(y=>y[r]))].slice(0,3);return{q:w[1-r],o:shuf([w[r],...x]),a:w[r]}}
+ if(s=='ta'){const ws=unOf(key).flatMap(u=>u.w),w=P(ws),r=R(0,1),o=shuf(ws.filter(x=>x[0]!=w[0]&&x[1]!=w[1])),x=[...new Set(o.map(y=>y[r]))].slice(0,3);return{q:w[1-r],o:shuf([w[r],...x]),a:w[r]}}
  if(R(0,1)){const o=shuf(SP);return{q:'Từ viết đúng?',o:shuf([o[0][0],...o.slice(1,4).map(x=>x[1])]),a:o[0][0]}}const x=P(ANT),r=R(0,1);return{q:`Trái nghĩa: ${x[r]}`,o:shuf([x[1-r],...shuf(ANT.filter(y=>y!==x&&!SYN.some(s=>s.includes(x[1-r])&&(s.includes(y[0]))))).slice(0,3).map(y=>y[0])]),a:x[1-r]}};

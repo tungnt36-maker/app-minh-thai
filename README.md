@@ -1,6 +1,6 @@
 # App của Minh Thái
 
-App học Toán, Tiếng Việt, Tiếng Anh: lớp 3 kỳ 2, lớp 4 kỳ 1 và kỳ 2. Chạy ngay trên trình duyệt, không cần loader hay phần mềm phụ.
+App học Toán, Tiếng Việt (Ngữ văn), Tiếng Anh từ lớp 1 đến lớp 9, chọn theo tuổi và học kỳ. Chạy ngay trên trình duyệt, không cần loader hay phần mềm phụ.
 
 ## Đưa lên GitHub Pages
 
@@ -25,7 +25,9 @@ Không cần build. Sửa file nào, tải lại trang là thấy.
 | File | Nội dung |
 |---|---|
 | `bai*.js`, `k1.js`, `k2.js` | Bộ sinh câu hỏi Toán, Tiếng Việt; `k2.js` có bảng đối chiếu sách |
-| `tv*.js`, `ta*.js` | Tiếng Việt, Tiếng Anh |
+| `tv*.js`, `ta*.js` | Tiếng Việt, Tiếng Anh lớp 3, 4 |
+| `them.js`, `lop*.js`, `viet*.js`, `anh1.js`, `anh5.js` | Lớp 1, 2, 3 kỳ 1 và lớp 5 |
+| `cap2*.js`, `van*.js`, `anh6.js` | Lớp 6 đến lớp 9 |
 | `hoc*.js` | Bài giảng từng cảnh |
 | `art.js` | Hình vẽ |
 | `app.js`, `style.css` | Giao diện, lưu điểm, thi, ôn đúng hẹn |
@@ -39,7 +41,7 @@ Bảng bài trong sách và bến tương ứng nằm ở `CHUONG-TRINH.md`.
 
 ## Khác với bản trong Claude
 
-- Không có "Nhờ Rái giảng cách khác" và không tự đồng bộ giữa các máy.
+- Không có "Nhờ Beo giảng cách khác" và không tự đồng bộ giữa các máy.
 - Điểm lưu trên từng máy. Muốn chuyển máy, vào mục Mẹ Giang, Chuyển sang máy khác.
 
 Giọng đọc do máy tạo, thu sẵn. Tiếng Việt: Supertonic 3 của Supertone Inc. (mô hình theo giấy phép OpenRAIL-M). Tiếng Anh: Kokoro 1.0, giọng Heart (giấy phép Apache 2.0).

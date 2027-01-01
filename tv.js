@@ -1,6 +1,6 @@
 /* Tiếng Việt kỳ 2 lớp 3, 4 */
 const cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
-const ch=(ask,ans,bad,tag,hint,steps,o={})=>pick(ask,ans,shuf([...new Set(bad)].filter(x=>x!=ans)).map(x=>[x,tag,typeof hint=='function'?hint(x):hint]),steps,{fb:hint&&typeof hint!='function'?hint:0,ek:tag,...o});
+const ch=(ask,ans,bad,tag,hint,steps,o={})=>pick(ask,ans,shuf([...new Set(bad)].filter(x=>x!==''&&x!==undefined&&x!=ans)).map(x=>[x,tag,typeof hint=='function'?hint(x):hint]),steps,{fb:hint&&typeof hint!='function'?hint:0,ek:tag,...o});
 const rows=s=>s.trim().split('\n').map(x=>x.trim().split('|'));
 /* trạng ngữ | loại | chủ ngữ | ai/con/cái | vị ngữ | làm gì/thế nào */
 const PS=rows(`Sáng sớm|tg|đàn chim sẻ|con|ríu rít trên cành bưởi|lg

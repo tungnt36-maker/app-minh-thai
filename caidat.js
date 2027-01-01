@@ -1,6 +1,6 @@
 /* Cài vào máy, chạy khi mất mạng, tự lên bản mới */
 {
-const BAN='27.12.2026, 11:48';
+const BAN='01.01.2027, 02:41';
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){
 /* tự lên bản mới: tìm bản mới khi mở, khi quay lại app và mỗi 20 phút; đang làm bài thì đợi xong mới đổi */
 const S=navigator.serviceWorker,cu=!!S.controller;let R=null,moi=false,ep=false,luc=0;
@@ -30,7 +30,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;draw()});addE
 new MutationObserver(add).observe(document.getElementById('side'),{childList:true});add();
 if(!app&&!seen()){const d=document.getElementById('dlg'),mo=()=>{if(!d.open&&!seen())setTimeout(()=>d.open||moCai(),500)};if(d.open||!localStorage.getItem('bentoan2'))d.addEventListener('close',mo,{once:true});else mo()}
 /* mở từ biểu tượng lần đầu: tải sẵn giọng đọc để học khi mất mạng */
-if(app&&navigator.onLine&&typeof GIONG!='undefined'&&!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(async()=>{const c=await caches.open('giong').catch(()=>null);if(!c)return;for(const p of GIONG.p){const u=`giong/${p}.mp3`;if(!await c.match(u))await fetch(u).then(r=>r.ok&&c.put(u,r)).catch(()=>{})}},4000));
+if(app&&navigator.onLine&&typeof GIONG!='undefined'&&!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(async()=>{const c=await caches.open('giong').catch(()=>null);if(!c)return;let k='3';try{const s=JSON.parse(localStorage.getItem('bentoan2'));k=String(s.kids[s.cur].key)}catch{}for(const p of GIONG.p.filter(p=>p.endsWith('chung')||p.split('-')[1]?.replace(/^\D+/,'')==k)){const u=`giong/${p}.mp3`;if(!await c.match(u))await fetch(u).then(r=>r.ok&&c.put(u,r)).catch(()=>{})}},4000));
 /* nút Quay lại của điện thoại: đóng bảng, ra khỏi bài, về trang Học, rồi mới thoát app */
 const $=i=>document.getElementById(i),home=()=>!$('home').hidden&&!$('dlg').open;history.pushState(1,'');
 addEventListener('popstate',()=>{if(home())return history.back();const d=$('dlg');if(d.open){const x=$('bkx')||$('sx')||$('xz');x?x.click():d.close()}else if($('quit'))$('quit').click();else document.querySelector('[data-go=home]').click();history.pushState(1,'')});

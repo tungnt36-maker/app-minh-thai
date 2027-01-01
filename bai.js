@@ -1,6 +1,6 @@
 /* Kho bài: mỗi chủ đề tự sinh câu hỏi theo 3 mức, kèm "bẫy" = đáp án sai hay gặp -> đoán lỗi */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],rd=x=>Math.round(x*1e4)/1e4;
-const F=n=>{let[a,b]=String(rd(n)).split('.');return a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')};
+const F=n=>{let[a,b]=String(rd(n)).split('.');return a.replace('-','−').replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const fr=(a,b)=>`<span class="fr"><b>${a}</b><b>${b}</b></span>`;
 const frS=s=>{const[a,b]=s.split('/');return b&&b!=='1'?fr(a,b):a};
@@ -12,7 +12,7 @@ const TIP={nho:'Cho con viết số nhớ nhỏ lên trên cột rồi mới tí
 const noCarry=(a,b)=>{let s=0,p=1;while(a||b){s+=((a%10+b%10)%10)*p;a=a/10|0;b=b/10|0;p*=10}return s};
 const noBorrow=(a,b)=>{let s=0,p=1;while(a||b){s+=Math.abs(a%10-b%10)*p;a=a/10|0;b=b/10|0;p*=10}return s};
 const mulNo=(a,k)=>{let s=0,p=1;while(a){s+=((a%10*k)%10)*p;a=a/10|0;p*=10}return s};
-const num=(ask,ans,traps,steps,o={})=>{ans=rd(ans);const T={};for(const[v,k,m]of traps){const x=rd(v);if(x!==ans&&x>=0&&Number.isFinite(x)&&!T[x])T[x]=[k,m]}return{kind:'num',ask,ans:String(ans),traps:T,steps,...o}};
+const num=(ask,ans,traps,steps,o={})=>{ans=rd(ans);const T={};for(const[v,k,m]of traps){const x=rd(v);if(x!==ans&&(x>=0||o.neg)&&Number.isFinite(x)&&!T[x])T[x]=[k,m]}return{kind:'num',ask,ans:String(ans),traps:T,steps,...o}};
 const mc=(ask,ans,bad,steps,o={})=>{const val=s=>{const[a,b=1]=s.split('/');return a/b};const T={},opts=[ans];for(const[v,k,m]of bad){if(opts.length<4&&!opts.includes(v)&&(o.same||val(v)!==val(ans))&&val(v)>0){T[v]=[k,m];opts.push(v)}}opts.sort(()=>Math.random()-.5);return{kind:'mc',ask,ans,opts,traps:T,steps,...o}};
 /* hình vẽ */
 const svg=(w,h,s,l)=>`<svg class="pic" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${s}</svg>`;
@@ -87,5 +87,5 @@ const TOPICS={
  if(l==2)return num(`Xe máy đi với vận tốc ${v} km/giờ trong ${t} giờ 30 phút. Quãng đường dài bao nhiêu ki-lô-mét?`,v*(t+.5),[[v*(t+.3),'congthuc','30 phút là 0,5 giờ, không phải 0,3 giờ.'],[v*t,'de','Em quên mất 30 phút.'],[v/(t+.5),'phep','Tìm quãng đường thì nhân.']],[`${t} giờ 30 phút = ${F(t+.5)} giờ`,`${v} × ${F(t+.5)} = ${F(v*(t+.5))} km`],{u:'km'});
  const x=R(7,10)*5,y=x-R(1,3)*5,s=(x+y)*t;return num(`Hai xe ở cách nhau ${s} km, đi ngược chiều để gặp nhau với vận tốc ${x} km/giờ và ${y} km/giờ. Sau mấy giờ hai xe gặp nhau?`,t,[[rd(s/(x-y)),'congthuc','Đi ngược chiều thì cộng hai vận tốc.'],[x+y,'de','Đó là tổng vận tốc, em tính tiếp thời gian.'],[rd(s/x),'de','Em mới dùng vận tốc của một xe.']],[`Mỗi giờ hai xe gần nhau: ${x} + ${y} = ${x+y} km`,`${s} : ${x+y} = ${t} giờ`],{u:'giờ'})}}]};
 /* câu nhanh cho đường đua */
-const fast=g=>{let q,v;const a=R(2,9),b=R(3,9);if(g==3)[q,v]=P([[`${a} × ${b}`,a*b],[`${a*b} : ${a}`,b],[`${a*10} + ${b*5}`,a*10+b*5]]);else if(g==4)[q,v]=P([[`${a*10} × ${b}`,a*b*10],[`${a*b*10} : ${a}`,b*10],[`${a*25} + ${b*25}`,(a+b)*25]]);else[q,v]=P([[`${F(a/10)} × ${b}`,a*b/10],[`${P([10,20,50])}% của `,0],[`${F(a/2)} + ${F(b/2)}`,(a+b)/2]]);if(!v){const p=parseInt(q),n=a*20;q=`${p}% của ${n}`;v=p*n/100}
+const fast=g=>{let q,v;const a=R(2,9),b=R(3,9);if(g==1){const x=R(1,9),y=R(1,9);[q,v]=P([[`${x} + ${y}`,x+y],[`${x+y} − ${y}`,x],[`${x*10} + ${y}`,x*10+y]])}else if(g==2)[q,v]=P([[`${a} + ${b}`,a+b],[`${a+b} − ${a}`,b],[`${P([2,5])} × `,0]]);else if(g==3)[q,v]=P([[`${a} × ${b}`,a*b],[`${a*b} : ${a}`,b],[`${a*10} + ${b*5}`,a*10+b*5]]);else if(g==4)[q,v]=P([[`${a*10} × ${b}`,a*b*10],[`${a*b*10} : ${a}`,b*10],[`${a*25} + ${b*25}`,(a+b)*25]]);else[q,v]=P([[`${F(a/10)} × ${b}`,a*b/10],[`${P([10,20,50])}% của `,0],[`${F(a/2)} + ${F(b/2)}`,(a+b)/2]]);if(!v&&g==2){const k=parseInt(q);q+=b;v=k*b}else if(!v){const p=parseInt(q),n=a*20;q=`${p}% của ${n}`;v=p*n/100}
  v=rd(v);const st=Number.isInteger(v)?(v%10===0?10:1):(rd(v*10)%5===0&&g==5?.5:.1),o=new Set([v]);while(o.size<4){const w=rd(v+P([-3,-2,-1,1,2,3])*st);if(w>0)o.add(w)}return{q,v,o:[...o].sort((x,y)=>x-y)}};
